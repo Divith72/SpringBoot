@@ -28,6 +28,10 @@ public class StudentController {
     public String about(){
         return "about";
     }
+    @GetMapping("/login")
+    public String login(){
+        return "success";
+    }
     @GetMapping("/index")
     public String index(){
         return "index";
@@ -41,6 +45,11 @@ public class StudentController {
     @PostMapping("/addStudent")
     public String addstudent(@RequestBody Student student){
         return studentservice.addstudent(student);
+    }
+
+    @PostMapping("/login")
+    public  String verify(@RequestBody User user){
+        return userService.verify(user);
     }
 
     @PostMapping("/addUser")
