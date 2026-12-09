@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nginx Demo</title>
+</head>
+<body>
+
+    <h1>Nginx Reverse Proxy Demo</h1>
+
+    <button onclick="getProject1()">Project 1</button>
+
+    <button onclick="getProject2()">Project 2</button>
+
+    <h2 id="result">Response will appear here</h2>
+
+    <script>
+
+        function getProject1() {
+
+    fetch("http://localhost:8881/api/project1/details")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("result").innerText = data;
+        });
+}
+
+function getProject2() {
+
+    fetch("http://localhost:8881/api/project2/details")
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("result").innerText = data;
+        });
+}
+
+    </script>
+
+</body>
+</html>
+
